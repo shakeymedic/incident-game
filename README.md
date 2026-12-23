@@ -1,4 +1,4 @@
-# WMEBEM Major Incident Game
+# EM Evidence Major Incident Game
 
 Live at https://wmebemincident.netlify.app. This is a static site, and Netlify publishes the files exactly as they are in the repo. There is no build step on Netlify.
 
