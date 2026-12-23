@@ -360,7 +360,7 @@ const NewsTicker = ({ messages, onClick }) => (
 );
 
 const Toast = ({ msg, type, onClose }) => {
-    const styles = { error: "bg-red-600 text-white", info: "bg-blue-600 text-white", success: "bg-emerald-600 text-white", warning: "bg-amber-500 text-white" };
+    const styles = { error: "bg-red-600 text-white", info: "bg-blue-600 text-white", success: "bg-emerald-600 text-white", warning: "bg-amber-500 text-slate-900" };
     useEffect(() => { const timer = setTimeout(onClose, 3000); return () => clearTimeout(timer); }, [onClose]);
     return ( 
         <div className={`pointer-events-auto px-4 py-3 rounded shadow-lg mb-2 flex items-center gap-3 toast-enter ${styles[type] || styles.info} max-w-sm`}> 
@@ -420,9 +420,9 @@ const Counter = ({ label, value, onChange, min, max }) => (
     <div className="flex justify-between items-center bg-slate-50 p-3 rounded border border-slate-200">
         <span className="text-sm font-bold text-slate-700">{label}</span>
         <div className="flex items-center gap-3">
-            <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} className="w-8 h-8 rounded bg-white border flex items-center justify-center hover:bg-slate-100 disabled:opacity-50 text-slate-600 cursor-pointer"><Minus size={16}/></button>
+            <button type="button" aria-label={`Fewer ${label}`} onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} className="w-8 h-8 rounded bg-white border flex items-center justify-center hover:bg-slate-100 disabled:opacity-50 text-slate-600 cursor-pointer"><Minus size={16}/></button>
             <span className="w-6 text-center font-bold">{value}</span>
-            <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} className="w-8 h-8 rounded bg-white border flex items-center justify-center hover:bg-slate-100 disabled:opacity-50 text-slate-600 cursor-pointer"><Plus size={16}/></button>
+            <button type="button" aria-label={`More ${label}`} onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} className="w-8 h-8 rounded bg-white border flex items-center justify-center hover:bg-slate-100 disabled:opacity-50 text-slate-600 cursor-pointer"><Plus size={16}/></button>
         </div>
     </div>
 );
@@ -458,7 +458,7 @@ const PathwayProgress = ({ patient }) => {
             <div className={`w-4 h-4 rounded-full flex items-center justify-center ${patient.treated ? 'bg-emerald-500 text-white' : ((patient.secondaryTriaged && (!needsScan || patient.scanned)) ? 'bg-blue-500 text-white animate-pulse' : 'bg-gray-200 text-gray-400')}`}><Stethoscope size={10} /></div>
             <div className={`h-0.5 w-3 ${patient.treated ? 'bg-emerald-500' : 'bg-gray-200'}`}></div>
             
-            <div className={`w-4 h-4 rounded-full flex items-center justify-center ${isDischarged ? 'bg-emerald-500 text-white' : (patient.treated ? 'bg-amber-500 text-white animate-pulse' : 'bg-gray-200 text-gray-400')}`}><DoorOpen size={10} /></div>
+            <div className={`w-4 h-4 rounded-full flex items-center justify-center ${isDischarged ? 'bg-emerald-500 text-white' : (patient.treated ? 'bg-amber-500 text-slate-900 animate-pulse' : 'bg-gray-200 text-gray-400')}`}><DoorOpen size={10} /></div>
         </div>
     );
 };
@@ -718,7 +718,7 @@ const TriageModal = ({ patient, onClose, onConfirm, scenarioType }) => {
                         <p className="text-slate-500 text-center max-w-[200px]">Is Heart Rate &lt; {isChild ? '140' : '120'}?</p>
                     </div>
                     <div className="grid grid-cols-2 gap-4 shrink-0">
-                        <button onClick={() => onConfirm('P2')} className="py-4 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-lg shadow-lg flex flex-col items-center justify-center"><span>YES</span><span className="text-xs opacity-80 font-normal">Priority 2</span></button>
+                        <button onClick={() => onConfirm('P2')} className="py-4 bg-amber-500 hover:bg-amber-600 text-slate-900 rounded-xl font-bold text-lg shadow-lg flex flex-col items-center justify-center"><span>YES</span><span className="text-xs opacity-80 font-normal">Priority 2</span></button>
                         <button onClick={() => onConfirm('P1')} className="py-4 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-lg shadow-lg flex flex-col items-center justify-center"><span>NO</span><span className="text-xs opacity-80 font-normal">Priority 1</span></button>
                     </div>
                 </div>
@@ -1654,7 +1654,7 @@ const App = () => {
                                 localStorage.removeItem('wmebem_save');
                             }
                         }} className="w-full py-4 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all transform active:scale-95 cursor-pointer">Initialise New Incident</button>
-                        <button type="button" onClick={startTutorial} className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-md shadow transition-all cursor-pointer">Launch Training Protocol</button>
+                        <button type="button" onClick={startTutorial} className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-900 rounded-xl font-bold text-md shadow transition-all cursor-pointer">Launch Training Protocol</button>
                     </div>
                 </div>
             </div>
