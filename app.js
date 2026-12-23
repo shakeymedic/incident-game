@@ -262,7 +262,7 @@ const generateCertificate = (playerNames, score, stats) => {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(14);
     doc.setTextColor(60, 60, 60);
-    doc.text("Has successfully completed the WMEBEM Incident Command Simulation.", 148.5, 95, null, null, "center");
+    doc.text("Has successfully completed the EM Evidence Incident Command Simulation.", 148.5, 95, null, null, "center");
     
     doc.setFillColor(245, 247, 250);
     doc.roundedRect(70, 105, 157, 25, 3, 3, 'F');
@@ -297,7 +297,7 @@ const generateCertificate = (playerNames, score, stats) => {
     doc.setFontSize(10);
     doc.setTextColor(150, 150, 150);
     doc.text(`Date Issued: ${date}`, 20, 185);
-    doc.text("Verified by WMEBEM Digital Simulation Tool", 277, 185, null, null, "right");
+    doc.text("Verified by EM Evidence Digital Simulation Tool", 277, 185, null, null, "right");
 
     doc.save("Incident_Command_Certificate.pdf");
 };
@@ -311,7 +311,7 @@ const generateCSV = (patients) => {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "wmebem_aar_log.csv");
+    link.setAttribute("download", "emevidence_aar_log.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1583,7 +1583,7 @@ const App = () => {
                 <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center border-t-8 border-blue-800">
                     <img src={LOGO_URL} alt="EM Evidence logo" className="h-24 mx-auto mb-6 object-contain" />
                     <h1 className="text-3xl font-black text-slate-900 mb-2 tracking-tight">INCIDENT<span className="text-blue-600">COMMAND</span></h1>
-                    <p className="text-slate-500 mb-6 font-medium">WMEBEM Digital Simulation</p>
+                    <p className="text-slate-500 mb-6 font-medium">EM Evidence Digital Simulation</p>
                     <div className="mb-6 space-y-4 text-left">
                         {localStorage.getItem('wmebem_save') && <button type="button" onClick={loadGame} className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold mb-4 cursor-pointer">Resume Simulation</button>}
                         
@@ -1839,7 +1839,7 @@ const App = () => {
                 </div>
             </div>
             {state.activeEvent && !state.activeEvent.acknowledged && <EventModal event={state.activeEvent} onClose={() => { const e = {...state.activeEvent, acknowledged: true}; dispatch({ type: 'UPDATE_STATE', payload: { activeEvent: e } }); }} />}
-            {state.modalContent === 'guide' && <Modal title="WMEBEM Simulation Guide" onClose={() => dispatch({ type: 'UPDATE_STATE', payload: { modalContent: null } })}><UserGuide /></Modal>}
+            {state.modalContent === 'guide' && <Modal title="EM Evidence Simulation Guide" onClose={() => dispatch({ type: 'UPDATE_STATE', payload: { modalContent: null } })}><UserGuide /></Modal>}
             {state.modalContent === 'log' && <NotificationLogModal logs={state.notifications} onClose={() => dispatch({ type: 'UPDATE_STATE', payload: { modalContent: null } })} />}
             {triageTarget && <TriageModal patient={triageTarget} onClose={() => setTriageTarget(null)} onConfirm={handleTriageConfirm} scenarioType={state.selectedScenario} />}
             {treatmentTarget && <TreatmentModal patient={treatmentTarget} onClose={() => setTreatmentTarget(null)} onSelectTreatment={handleTreatmentConfirm} tutorialStep={tutorialStep} />}
